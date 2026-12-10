@@ -24,6 +24,30 @@
           "value": "双链确定真空态与单光子态混合族在方案 1 下的有序子集，并将图 2 的有限比较扩展为解析主序关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The bounds are weak at zero, one half and one. Both branches include equal parameters, and the preorder includes threshold zero.",
+        "correspondence": {
+          "conclusion": "The larger parameter majorizes the smaller on the upper interval, and the smaller majorizes the larger on the lower interval. Both comparisons are obligations of the same conjunction.",
+          "correspondence": "The target expands the two Laguerre polynomials, represents the phase plane as the real product with volume measure and writes the level comparison with the dominated integral on the left of ≤.",
+          "definitions": "Use the two oscillator Wigner functions from Eq. (99), their mixture from Eq. (100), and the positive-part level functional from Eq. (97) with the Proposal 1 criterion in Eq. (98).",
+          "hypotheses": "The parameters are real probabilities with the weak bounds and order shown separately for each interval. The level integrals use the real phase plane and t ranges over all nonnegative reals.",
+          "reviewer": "site-review-jqzc2jlGS92_kVZbncYXHK-NR8Kzj-5tpXuFZSfn1BA",
+          "scope": "The reviewed statement is the two weak within-branch chains of DBKT-1 under Proposal 1. Comparisons across the branches, strictness criteria and comparisons under other proposals have separate scopes.",
+          "source_statement": "The frozen README asks whether both weak chains hold. Its upper branch extends the conjecture after Eq. (103) to the closed interval in DBKT-1(A), and its lower branch follows DBKT-1(B)."
+        },
+        "dependencies": "The target imports Mathlib and defines its own mixture, functional and preorder. The pinned TrureTuring declaration is a proof dependency of the separate Solution.lean file.",
+        "domains": "The arguments x,p,u,v,t are real, the physical mixture weights are in [0,1], and the integral is over the entire real phase plane.",
+        "evidence": {
+          "audit_sha256": "d04594d5d2cbb9335ba31d8cf1ecfc0a9f3db5939d1a60da8e997ff056f82269",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fedd549432b7ca1d1fff739e102f6ee76ca9feb9025e253ffb2033453ca8c52f"
+        },
+        "nonvacuity": "Both parameter intervals contain distinct admissible pairs, and the oscillator formulas give finite level integrals at every admissible threshold.",
+        "preparer": "site-publication-757c7c6417d73cf1fac4687b02edbc21b56d8659",
+        "reviewer": "site-review-jqzc2jlGS92_kVZbncYXHK-NR8Kzj-5tpXuFZSfn1BA",
+        "source_sha256": "217493872c30dd14cdd897462b29146a01ec3f0e1f0a0f296e278cd0e6501540",
+        "target_digest": "1e20bca037ddabf09b12f0a2c41f4ee7e7a497c50e33d15a8675271644f99a59"
+      },
       "source": {
         "authors": [
           "Jan de Boer",
@@ -37,7 +61,7 @@
         "revision": "757c7c6417d73cf1fac4687b02edbc21b56d8659",
         "sha256": "217493872c30dd14cdd897462b29146a01ec3f0e1f0a0f296e278cd0e6501540"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e20bca037ddabf09b12f0a2c41f4ee7e7a497c50e33d15a8675271644f99a59"
     }
   }
