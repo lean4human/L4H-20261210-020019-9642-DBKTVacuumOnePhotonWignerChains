@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the single-mode phase space $\\mathbb R^2$, put $s=x^2+p^2$ and let\n$$\nW_0(x,p)=\\frac{e^{-s}}{\\pi},\\qquad W_1(x,p)=\\frac{(2s-1)e^{-s}}{\\pi}.\n$$\nThese are the Wigner functions of the vacuum and first excited oscillator states, obtained by using $L_0(y)=1$ and $L_1(y)=1-y$ in Eq. (99).",
+      "id": "fock-wigner",
+      "lean_fragment": "noncomputable def dbktMixtureWigner (u x p : ℝ) : ℝ :=\n  (1 - u) * (Real.exp (-(x ^ 2 + p ^ 2)) / Real.pi) +\n    u * ((-1 : ℝ) / Real.pi * Real.exp (-(x ^ 2 + p ^ 2)) *\n      (1 - 2 * (x ^ 2 + p ^ 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $u\\in[0,1]$, define the mixture $\\widetilde W_u=(1-u)W_0+uW_1$.",
+      "id": "mixture",
+      "lean_fragment": "noncomputable def dbktMixtureWigner (u x p : ℝ) : ℝ :=\n  (1 - u) * (Real.exp (-(x ^ 2 + p ^ 2)) / Real.pi) +\n    u * ((-1 : ℝ) / Real.pi * Real.exp (-(x ^ 2 + p ^ 2)) *\n      (1 - 2 * (x ^ 2 + p ^ 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I_t[|W|]=\\int_{\\mathbb R^2}\\max\\{|W(x,p)|-t,0\\}\\,dx\\,dp .",
+      "id": "level-functional",
+      "lean_fragment": "noncomputable def dbktLevelFunctional (W : ℝ → ℝ → ℝ) (t : ℝ) : ℝ :=\n  ∫ r : ℝ × ℝ, max (|W r.1 r.2| - t) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under Proposal 1 (Result 8), write $W\\succeq_W V$ when\n$$\nI_t[|W|]\\ge I_t[|V|]\\quad\\text{for every }t\\ge0,\\qquad",
+      "id": "proposal-one",
+      "lean_fragment": "def dbktWignerMajorizes (W₁ W₂ : ℝ → ℝ → ℝ) : Prop :=\n  ∀ t : ℝ, 0 ≤ t → dbktLevelFunctional W₂ t ≤ dbktLevelFunctional W₁ t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&\\tfrac12\\le u\\le v\\le1\\quad\\Longrightarrow\\quad \\widetilde W_v\\succeq_W\\widetilde W_u,\\\\",
+      "id": "upper-chain",
+      "lean_fragment": "(∀ u v : ℝ, 1 / 2 ≤ u → u ≤ v → v ≤ 1 →\n    dbktWignerMajorizes (dbktMixtureWigner v) (dbktMixtureWigner u))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&0\\le u\\le v\\le\\tfrac12\\quad\\Longrightarrow\\quad \\widetilde W_u\\succeq_W\\widetilde W_v.",
+      "id": "lower-chain",
+      "lean_fragment": "(∀ u v : ℝ, 0 ≤ u → u ≤ v → v ≤ 1 / 2 →\n    dbktWignerMajorizes (dbktMixtureWigner u) (dbktMixtureWigner v))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-757c7c6417d73cf1fac4687b02edbc21b56d8659",
+  "reading": {
+    "en": {
+      "contribution": "Establish the two specified weak majorization chains for all real ordered pairs in their closed intervals and every nonnegative threshold, with opposite directions on the two intervals.",
+      "credit": "Jan de Boer, Giuseppe Di Giulio, Esko Keski-Vakkuri and Erik Tonni give the definitions and conjecture the upper-branch order above one half. TrureTuring DBKT-1 states the two closed weak chains, and the pinned declaration result proves their conjunction.",
+      "motivation": "The right panel of Figure 2 compares four vacuum–one-photon mixtures under Proposal 1. The frozen problem asks for analytic weak orderings of all pairs within the two parameter branches.",
+      "statement": "In the single-mode phase space $\\mathbb R^2$, put $s=x^2+p^2$ and let\n$$\nW_0(x,p)=\\frac{e^{-s}}{\\pi},\\qquad W_1(x,p)=\\frac{(2s-1)e^{-s}}{\\pi}.\n$$\nThese are the Wigner functions of the vacuum and first excited oscillator states, obtained by using $L_0(y)=1$ and $L_1(y)=1-y$ in Eq. (99). For $u\\in[0,1]$, define the mixture $\\widetilde W_u=(1-u)W_0+uW_1$. Under Proposal 1 (Result 8), write $W\\succeq_W V$ when\n$$\nI_t[|W|]\\ge I_t[|V|]\\quad\\text{for every }t\\ge0,\\qquad\nI_t[|W|]=\\int_{\\mathbb R^2}\\max\\{|W(x,p)|-t,0\\}\\,dx\\,dp .\n$$\n\nDo both of the following weak majorization chains hold?\n$$\n\\begin{aligned}\n&\\tfrac12\\le u\\le v\\le1\\quad\\Longrightarrow\\quad \\widetilde W_v\\succeq_W\\widetilde W_u,\\\\\n&0\\le u\\le v\\le\\tfrac12\\quad\\Longrightarrow\\quad \\widetilde W_u\\succeq_W\\widetilde W_v.\n\\end{aligned}\n$$\nThe first chain includes the conjectured upper branch on p. 17 of the paper. The second chain is the reverse-direction lower branch included in the archived DBKT-1 formulation.",
+      "title": "Wigner-majorization chains for vacuum and one-photon mixtures (de Boer–Di Giulio–Keski-Vakkuri–Tonni)"
+    },
+    "zh": {
+      "contribution": "对各自闭区间内每一对有序的实参数及每个非负阈值，证明双分支的弱主序。上分支由较大参数支配，下分支由较小参数支配。",
+      "credit": "Jan de Boer、Giuseppe Di Giulio、Esko Keski-Vakkuri 与 Erik Tonni 给出定义并猜测参数大于二分之一时的上分支主序。TrureTuring 题源档案 DBKT-1 明确陈述两个闭区间的弱主序，固定声明 result 证明其合取。",
+      "motivation": "论文图 2 右图在方案 1 下比较四个真空态与单光子态的混合态。冻结命题要求解析确定两个参数分支各自的弱主序。",
+      "statement": "在单模相空间 $\\mathbb R^2$ 中，令 $s=x^2+p^2$，并定义\n$$\nW_0(x,p)=\\frac{e^{-s}}{\\pi},\\qquad W_1(x,p)=\\frac{(2s-1)e^{-s}}{\\pi}.\n$$\n它们分别为谐振子的真空态与第一激发态的 Wigner 函数，可由式 (99) 取 $L_0(y)=1$ 与 $L_1(y)=1-y$ 得到。对 $u\\in[0,1]$，定义混合态的 Wigner 函数 $\\widetilde W_u=(1-u)W_0+uW_1$。按原文方案 1（结果 8），记 $W\\succeq_W V$ 表示\n$$\nI_t[|W|]\\ge I_t[|V|]\\quad\\text{对所有 }t\\ge0,\\qquad\nI_t[|W|]=\\int_{\\mathbb R^2}\\max\\{|W(x,p)|-t,0\\}\\,dx\\,dp .\n$$\n\n以下两个弱主序链是否都成立？\n$$\n\\begin{aligned}\n&\\tfrac12\\le u\\le v\\le1\\quad\\Longrightarrow\\quad \\widetilde W_v\\succeq_W\\widetilde W_u,\\\\\n&0\\le u\\le v\\le\\tfrac12\\quad\\Longrightarrow\\quad \\widetilde W_u\\succeq_W\\widetilde W_v.\n\\end{aligned}\n$$\n第一条包含原文第 17 页所猜测的上分支。第二条是题源档案 DBKT-1 中方向相反的下分支。",
+      "title": "真空态与单光子态混合族的 Wigner 主序链（de Boer、Di Giulio、Keski-Vakkuri 与 Tonni）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020019-9642-DBKTVacuumOnePhotonWignerChains",
+  "review_scope": {
+    "boundary_cases": "The bounds are weak at zero, one half and one. Both branches include equal parameters, and the preorder includes threshold zero.",
+    "correspondence": {
+      "conclusion": "The larger parameter majorizes the smaller on the upper interval, and the smaller majorizes the larger on the lower interval. Both comparisons are obligations of the same conjunction.",
+      "correspondence": "The target expands the two Laguerre polynomials, represents the phase plane as the real product with volume measure and writes the level comparison with the dominated integral on the left of ≤.",
+      "definitions": "Use the two oscillator Wigner functions from Eq. (99), their mixture from Eq. (100), and the positive-part level functional from Eq. (97) with the Proposal 1 criterion in Eq. (98).",
+      "hypotheses": "The parameters are real probabilities with the weak bounds and order shown separately for each interval. The level integrals use the real phase plane and t ranges over all nonnegative reals.",
+      "reviewer": "site-review-jqzc2jlGS92_kVZbncYXHK-NR8Kzj-5tpXuFZSfn1BA",
+      "scope": "The reviewed statement is the two weak within-branch chains of DBKT-1 under Proposal 1. Comparisons across the branches, strictness criteria and comparisons under other proposals have separate scopes.",
+      "source_statement": "The frozen README asks whether both weak chains hold. Its upper branch extends the conjecture after Eq. (103) to the closed interval in DBKT-1(A), and its lower branch follows DBKT-1(B)."
+    },
+    "dependencies": "The target imports Mathlib and defines its own mixture, functional and preorder. The pinned TrureTuring declaration is a proof dependency of the separate Solution.lean file.",
+    "domains": "The arguments x,p,u,v,t are real, the physical mixture weights are in [0,1], and the integral is over the entire real phase plane.",
+    "nonvacuity": "Both parameter intervals contain distinct admissible pairs, and the oscillator formulas give finite level integrals at every admissible threshold.",
+    "preparer": "site-publication-757c7c6417d73cf1fac4687b02edbc21b56d8659",
+    "reviewer": "site-review-jqzc2jlGS92_kVZbncYXHK-NR8Kzj-5tpXuFZSfn1BA",
+    "source_sha256": "217493872c30dd14cdd897462b29146a01ec3f0e1f0a0f296e278cd0e6501540",
+    "target_digest": "1e20bca037ddabf09b12f0a2c41f4ee7e7a497c50e33d15a8675271644f99a59"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jan de Boer",
+      "Giuseppe Di Giulio",
+      "Esko Keski-Vakkuri",
+      "Erik Tonni"
+    ],
+    "locator": "§ V.A.1, printed and PDF p. 17, the paragraph following Eq. (103), which conjectures a majorization order along the family for u > 1/2 and requests an analytical explanation. The two-branch formulation is DBKT-1 in the TrureTuring problem archive. See Result 8 and Eqs. (97)–(100) on p. 16 for the definitions.",
+    "path": "README.md",
+    "prior_credit": "The authors give numerical comparisons (101)–(103) and the upper-branch conjecture in § V.A.1. TrureTuring's archived DBKT-1 formulates both closed branches, and the fixed Lean declaration result proves both weak chains.",
+    "revision": "757c7c6417d73cf1fac4687b02edbc21b56d8659",
+    "sha256": "217493872c30dd14cdd897462b29146a01ec3f0e1f0a0f296e278cd0e6501540"
+  },
+  "source_digest": "217493872c30dd14cdd897462b29146a01ec3f0e1f0a0f296e278cd0e6501540",
+  "sources": {
+    "README.md": {
+      "sha256": "217493872c30dd14cdd897462b29146a01ec3f0e1f0a0f296e278cd0e6501540"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\n\nnoncomputable def dbktMixtureWigner (u x p : ℝ) : ℝ :=\n  (1 - u) * (Real.exp (-(x ^ 2 + p ^ 2)) / Real.pi) +\n    u * ((-1 : ℝ) / Real.pi * Real.exp (-(x ^ 2 + p ^ 2)) *\n      (1 - 2 * (x ^ 2 + p ^ 2)))\n\nnoncomputable def dbktLevelFunctional (W : ℝ → ℝ → ℝ) (t : ℝ) : ℝ :=\n  ∫ r : ℝ × ℝ, max (|W r.1 r.2| - t) 0\n\ndef dbktWignerMajorizes (W₁ W₂ : ℝ → ℝ → ℝ) : Prop :=\n  ∀ t : ℝ, 0 ≤ t → dbktLevelFunctional W₂ t ≤ dbktLevelFunctional W₁ t\n\ndef wishpool_target_prop : Prop :=\n  (∀ u v : ℝ, 1 / 2 ≤ u → u ≤ v → v ≤ 1 →\n    dbktWignerMajorizes (dbktMixtureWigner v) (dbktMixtureWigner u)) ∧\n  (∀ u v : ℝ, 0 ≤ u → u ≤ v → v ≤ 1 / 2 →\n    dbktWignerMajorizes (dbktMixtureWigner u) (dbktMixtureWigner v))\n",
+    "state": "preparing",
+    "target_digest": "1e20bca037ddabf09b12f0a2c41f4ee7e7a497c50e33d15a8675271644f99a59"
+  },
+  "target_id": "proposition"
+}

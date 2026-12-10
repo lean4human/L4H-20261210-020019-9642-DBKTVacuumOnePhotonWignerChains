@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At x=p=0 the values are 1/π and −1/π. The first excited state vanishes at s=1/2, where its polynomial factor is zero.",
+      "clause": "fock-wigner",
+      "conclusion": "The Lean summands use exp(−s)/π and (−1)/π times exp(−s) times (1−2s), which have the coefficients in the frozen formulas.",
+      "definitions": "Equation (99) with the zeroth and first ordinary Laguerre polynomials gives exp(−s)/π and (2s−1) exp(−s)/π for s = x²+p².",
+      "dependencies": "Equation (99) and the degree-zero and degree-one Laguerre polynomials supply the input formulas. The target uses Mathlib real arithmetic.",
+      "hypotheses": "The plane is the phase space of a single oscillator and the two inputs are its vacuum and first excited Fock states.",
+      "nonvacuity": "The two explicit functions are defined at every real coordinate pair and their opposite values at the origin distinguish them.",
+      "quantifiers": "Both coordinates range independently over the reals, and the oscillator index is specialized to the two values zero and one.",
+      "scope_and_credit": "The oscillator Wigner formula is the one quoted by the paper in Eq. (99). The target uses precisely its vacuum and one-photon specializations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At u=0 the formula gives the vacuum, at u=1 it gives the first excited state, and u=1/2 gives the equal mixture.",
+      "clause": "mixture",
+      "conclusion": "For each admissible u, the Lean function is the pointwise convex mixture of the two functions displayed in the frozen statement.",
+      "definitions": "The coefficient of W₀ is 1−u and that of W₁ is u in both Eq. (100) and the Lean definition dbktMixtureWigner.",
+      "dependencies": "Equation (100) supplies the mixing rule and Eq. (99) supplies its component Wigner functions. No additional state restrictions enter the formula.",
+      "hypotheses": "Physical mixtures require u between zero and one, which follows for both parameters from the respective Lean chain hypotheses.",
+      "nonvacuity": "There are mixtures with both weights positive in each branch. The endpoints have well-defined values even when one weight vanishes.",
+      "quantifiers": "The definition accepts a real u and two real coordinates. Each chain quantifies over every ordered pair of real probabilities in its branch.",
+      "scope_and_credit": "De Boer, Di Giulio, Keski-Vakkuri and Tonni specify this family in Eq. (100). The target specializes to that single-mode family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At threshold zero the integrand is |W|. When |W(x,p)| equals the threshold, its contribution at that point is zero.",
+      "clause": "level-functional",
+      "conclusion": "Projecting r to r.1 and r.2 in Lean evaluates W at the two phase coordinates and reproduces the whole-plane level functional.",
+      "definitions": "The positive part in Eq. (97) is max(|W(x,p)|−t,0). The Lean integral uses the default volume on the real product, which is product Lebesgue measure.",
+      "dependencies": "Equation (97) supplies the positive-part functional. Mathlib supplies the real product volume, absolute value, maximum and Bochner integral.",
+      "hypotheses": "The frozen assumptions specify the entire Lebesgue plane. For every t≥0 the integrand lies between zero and the integrable |W̃ᵤ|.",
+      "nonvacuity": "Each mixture is a polynomial of degree at most two in x,p times a Gaussian and is absolutely integrable. The functional is finite on all required inputs.",
+      "quantifiers": "The integral ranges over all pairs of real coordinates. The separate preorder quantifies universally over all real thresholds t at least zero.",
+      "scope_and_credit": "The paper defines the level functional in Eq. (97) for generic phase space. The manuscript and Lean use its single-mode realization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predicate includes t=0 and all equality cases of the weak comparison. It can hold reflexively when the two input functions are identical.",
+      "clause": "proposal-one",
+      "conclusion": "The Lean predicate expresses exactly the weak inequality of Eq. (98) between the absolute-value level functions in the stated direction.",
+      "definitions": "The relation W ≽ᵂ V requires the level value of W to be at least the level value of V. Lean puts the level of V on the left of ≤.",
+      "dependencies": "Result 8 and Eq. (98) define the ordering criterion in terms of the functional in Eq. (97). The proof target uses the same level function in both arguments.",
+      "hypotheses": "Result 8 takes absolutely integrable Wigner functions. The compared mixtures have this property because their absolute values are dominated by an integrable polynomial times a Gaussian.",
+      "nonvacuity": "All nonnegative thresholds belong to the quantified domain, including zero, and the level comparison is between finite integrals for the frozen family.",
+      "quantifiers": "For a given ordered pair of functions, both the frozen text and the Lean relation impose the comparison for every real t satisfying 0≤t.",
+      "scope_and_credit": "Proposal 1 and its criterion belong to the paper authors. The frozen weak-order glyph makes explicit the inequality the authors define with their Wigner-order notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first conjunct includes u=1/2, v=1 and u=v. At coinciding parameters the comparison is reflexive.",
+      "clause": "upper-chain",
+      "conclusion": "For every nonnegative threshold, the level of the mixture at v is greater than or equal to the level of the mixture at u.",
+      "definitions": "The mixtures are those of Eq. (100) and the comparison applies Eq. (98). The larger parameter v is the first argument of the Lean relation.",
+      "dependencies": "The claim uses the two frozen definitions of mixture and preorder. The paper gives the direction in Eqs. (101)–(103), and DBKT-1(A) supplies the universal closed range.",
+      "hypotheses": "The three weak bounds 1/2≤u, u≤v and v≤1 give exactly the closed ordered-pair domain of DBKT-1(A). They imply both weights are physical.",
+      "nonvacuity": "The pair u=1/2 and v=1 satisfies all three implications and compares distinct members of the same physical family.",
+      "quantifiers": "For every real u and v, the first conjunct requires the ordering whenever one half is at most u, u is at most v, and v is at most one.",
+      "scope_and_credit": "The paper conjectures an order for u>1/2 after Eq. (103). The frozen upper conjunct is the closed weak version in TrureTuring DBKT-1(A).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second conjunct includes u=0, v=1/2 and u=v. Its overlap with the first branch at u=v=1/2 is a reflexive comparison.",
+      "clause": "lower-chain",
+      "conclusion": "For every nonnegative threshold, the level of the mixture at u is greater than or equal to the level of the mixture at v.",
+      "definitions": "The same mixture and Proposal 1 predicate are used as in the first conjunct. Here the smaller parameter u is the first argument of the relation.",
+      "dependencies": "The relation and mixture retain the definitions in Eqs. (97)–(100). DBKT-1(B) specifies the reverse direction on the closed lower interval.",
+      "hypotheses": "The three weak bounds 0≤u, u≤v and v≤1/2 give exactly the closed ordered-pair domain of DBKT-1(B) and imply physical probabilities.",
+      "nonvacuity": "The admissible pair u=0 and v=1/2 compares the vacuum and the equal mixture, so the branch includes distinct distributions.",
+      "quantifiers": "For every real u and v, the second conjunct requires the ordering whenever zero is at most u, u is at most v, and v is at most one half.",
+      "scope_and_credit": "TrureTuring preregistration #18571 includes the lower chain as DBKT-1(B). Its weak direction and closed endpoints are recorded in the fixed claim and result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fedd549432b7ca1d1fff739e102f6ee76ca9feb9025e253ffb2033453ca8c52f",
+  "repository": "lean4human/L4H-20261210-020019-9642-DBKTVacuumOnePhotonWignerChains",
+  "reviewer_operation": "site-review-jqzc2jlGS92_kVZbncYXHK-NR8Kzj-5tpXuFZSfn1BA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions were read against Result 8 and Eqs. (97)–(100) on page 16, the numerical direction in Eqs. (101)–(103) and the following conjecture on page 17, and archived DBKT-1(A) and (B). The six matched clauses cover the two Wigner functions, the mixture weights, the whole-plane integral, all nonnegative thresholds and the opposite weak directions on both closed parameter intervals. Result 8 applies to this family because each function is a polynomial times a Gaussian and hence absolutely integrable.",
+  "source_digest": "217493872c30dd14cdd897462b29146a01ec3f0e1f0a0f296e278cd0e6501540",
+  "target_id": "proposition"
+}
